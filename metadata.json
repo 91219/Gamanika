@@ -1,0 +1,8 @@
+{
+  "name": "GAMANIKA - Telugu News Portal",
+  "description": "A professional, fully functional Telugu news portal with an admin dashboard, responsive design, and dynamic content management.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
