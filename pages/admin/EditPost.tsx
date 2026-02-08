@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useApp } from '../../App';
 import { NewsPost, NewsCategory } from '../../types';
-import { ArrowLeft, Save, Globe, Eye, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, Save, Globe, Image as ImageIcon, ExternalLink, Info } from 'lucide-react';
 
 const AdminEditPost: React.FC = () => {
   const { id } = useParams();
@@ -38,7 +38,6 @@ const AdminEditPost: React.FC = () => {
     setFormData(prev => {
       const updated = { ...prev, [name]: val };
       if (name === 'title' && !id) {
-        // Simple slug generator for Telugu title isn't easy, using timestamp/random for mock
         updated.slug = value.replace(/\s+/g, '-').toLowerCase().slice(0, 50) + '-' + Date.now().toString().slice(-4);
       }
       return updated;
@@ -76,51 +75,49 @@ const AdminEditPost: React.FC = () => {
       </div>
 
       <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Main Content Area */}
         <div className="lg:col-span-8 space-y-6">
           <div className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 space-y-6">
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2">వార్త శీర్షిక (Title)</label>
+              <label className="block text-sm font-bold text-slate-700 mb-2">వార్త శీర్షిక (Telugu Title)</label>
               <input 
                 name="title"
                 value={formData.title}
                 onChange={handleChange}
                 className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-rose-500 transition font-bold text-xl"
-                placeholder="వార్త శీర్షిక నమోదు చేయండి..."
+                placeholder="ఉదా: ఏపీలో భారీ వర్షాలు..."
               />
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2">వార్త సారాంశం (Excerpt)</label>
+              <label className="block text-sm font-bold text-slate-700 mb-2">వార్త సారాంశం (Short Excerpt)</label>
               <textarea 
                 name="excerpt"
                 value={formData.excerpt}
                 onChange={handleChange}
                 rows={3}
                 className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-rose-500 transition text-sm"
-                placeholder="ముఖ్య విషయాలను క్లుప్తంగా ఇక్కడ రాయండి..."
+                placeholder="వార్త ముఖ్యాంశాలు క్లుప్తంగా..."
               />
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2">పూర్తి వార్త (Content - HTML Support)</label>
+              <label className="block text-sm font-bold text-slate-700 mb-2">పూర్తి వార్త (Full Content)</label>
               <textarea 
                 name="content"
                 value={formData.content}
                 onChange={handleChange}
                 rows={15}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-rose-500 transition font-mono text-sm"
-                placeholder="<p>వార్త ఇక్కడ రాయండి...</p>"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-rose-500 transition font-sans text-base"
+                placeholder="వార్త పూర్తి వివరాలు ఇక్కడ రాయండి..."
               />
             </div>
           </div>
         </div>
 
-        {/* Sidebar Options */}
         <div className="lg:col-span-4 space-y-6">
            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-6">
              <button type="submit" className="w-full bg-rose-600 text-white font-black py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-rose-700 transition shadow-lg shadow-rose-200">
-               <Save size={20} /> సేవ్ చేయండి
+               <Save size={20} /> పబ్లిష్ చేయండి
              </button>
 
              <div className="pt-6 border-t space-y-4">
@@ -137,7 +134,12 @@ const AdminEditPost: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-slate-700 mb-2">ఫీచర్డ్ ఇమేజ్ (URL)</label>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="text-sm font-bold text-slate-700">ఫోటో లింక్ (Image URL)</label>
+                    <a href="https://imgbb.com/" target="_blank" rel="noreferrer" className="text-[10px] text-blue-600 font-bold flex items-center gap-1 hover:underline">
+                      <ExternalLink size={10} /> ఫోటో అప్‌లోడ్ చేయండి
+                    </a>
+                  </div>
                   <div className="relative">
                     <ImageIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
                     <input 
@@ -145,12 +147,16 @@ const AdminEditPost: React.FC = () => {
                       value={formData.image}
                       onChange={handleChange}
                       className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-rose-500 transition text-xs"
+                      placeholder="https://example.com/image.jpg"
                     />
                   </div>
-                  {formData.image && <img src={formData.image} className="mt-3 w-full h-32 object-cover rounded-lg shadow-inner" alt="Preview" />}
+                  <p className="text-[9px] text-gray-400 mt-1 flex items-center gap-1">
+                    <Info size={10} /> ఫోటోను వేరే చోట అప్‌లోడ్ చేసి ఆ 'Direct Link' ఇక్కడ ఇవ్వండి.
+                  </p>
+                  {formData.image && <img src={formData.image} className="mt-3 w-full h-32 object-cover rounded-lg shadow-inner border" alt="Preview" />}
                 </div>
 
-                <div className="flex items-center gap-4 py-2">
+                <div className="flex items-center gap-4 py-2 border-t mt-4">
                   <input 
                     type="checkbox" 
                     name="isPublished" 
@@ -159,35 +165,9 @@ const AdminEditPost: React.FC = () => {
                     onChange={(e) => setFormData(prev => ({...prev, isPublished: e.target.checked}))}
                     className="w-5 h-5 accent-rose-600"
                   />
-                  <label htmlFor="isPublished" className="font-bold text-slate-700">పబ్లిష్ చేయి</label>
-                </div>
-
-                <div className="flex items-center gap-4 py-2">
-                  <input 
-                    type="checkbox" 
-                    name="isFeatured" 
-                    id="isFeatured"
-                    checked={formData.isFeatured}
-                    onChange={(e) => setFormData(prev => ({...prev, isFeatured: e.target.checked}))}
-                    className="w-5 h-5 accent-rose-600"
-                  />
-                  <label htmlFor="isFeatured" className="font-bold text-slate-700">ముఖ్య వార్త (Featured)</label>
+                  <label htmlFor="isPublished" className="font-bold text-slate-700 cursor-pointer">వెబ్‌సైట్‌లో చూపించు</label>
                 </div>
              </div>
-           </div>
-
-           <div className="bg-slate-900 p-6 rounded-2xl text-white">
-              <h3 className="font-black text-lg mb-4 flex items-center gap-2"><Globe size={18} /> SEO సెట్టింగులు</h3>
-              <div className="space-y-4">
-                 <div>
-                   <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">మెటా టైటిల్</label>
-                   <input className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-rose-500" placeholder="వార్త శీర్షిక..." />
-                 </div>
-                 <div>
-                   <label className="block text-[10px] uppercase font-bold text-slate-400 mb-1">స్లగ్ (Slug)</label>
-                   <input name="slug" value={formData.slug} onChange={handleChange} className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-rose-500 font-mono" />
-                 </div>
-              </div>
            </div>
         </div>
       </form>

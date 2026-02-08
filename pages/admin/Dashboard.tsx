@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../App';
-import { FileText, Settings, Users, Eye, TrendingUp, PlusCircle, LogOut } from 'lucide-react';
+import { FileText, Settings, Users, Eye, TrendingUp, PlusCircle, LogOut, HelpCircle, Image as ImageIcon, Globe } from 'lucide-react';
 
 const AdminDashboard: React.FC = () => {
   const { posts, setUser } = useApp();
@@ -69,8 +69,32 @@ const AdminDashboard: React.FC = () => {
         </div>
       </div>
 
+      {/* Guide for User */}
+      <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 items-center">
+        <div className="bg-blue-600 p-4 rounded-2xl text-white shadow-lg"><HelpCircle size={40} /></div>
+        <div className="flex-grow">
+          <h3 className="text-xl font-bold text-blue-900 mb-2">వార్తలను ఎలా అప్‌లోడ్ చేయాలి?</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+            <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col items-center text-center">
+              <div className="text-blue-600 mb-2"><ImageIcon size={24} /></div>
+              <h4 className="text-sm font-bold mb-1">1. ఫోటో లింక్</h4>
+              <p className="text-[11px] text-gray-500">ImgBB వంటి సైట్లలో ఫోటో అప్‌లోడ్ చేసి లింక్ కాపీ చేయండి.</p>
+            </div>
+            <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col items-center text-center">
+              <div className="text-blue-600 mb-2"><PlusCircle size={24} /></div>
+              <h4 className="text-sm font-bold mb-1">2. వార్త రాయండి</h4>
+              <p className="text-[11px] text-gray-500">"కొత్త వార్త" క్లిక్ చేసి వివరాలు మరియు ఫోటో లింక్ ఇవ్వండి.</p>
+            </div>
+            <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col items-center text-center">
+              <div className="text-blue-600 mb-2"><Globe size={24} /></div>
+              <h4 className="text-sm font-bold mb-1">3. పబ్లిష్</h4>
+              <p className="text-[11px] text-gray-500">సేవ్ చేయగానే మీ వార్త హోమ్ పేజీలో కనిపిస్తుంది.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Recent Posts Table */}
         <div className="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
           <div className="p-6 border-b flex items-center justify-between">
             <h3 className="text-lg font-black text-slate-800">ఇటీవలి వార్తలు</h3>
@@ -104,7 +128,6 @@ const AdminDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Quick Links / Navigation */}
         <div className="lg:col-span-4 space-y-6">
            <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
              <h3 className="text-lg font-black text-slate-800 mb-4">త్వరిత చర్యలు</h3>
@@ -117,10 +140,6 @@ const AdminDashboard: React.FC = () => {
                  <div className="bg-white p-2 rounded-lg group-hover:bg-rose-100 group-hover:text-rose-600 transition shadow-sm"><Settings size={20} /></div>
                  <span className="font-bold text-slate-700">సైట్ సెట్టింగులు</span>
                </Link>
-               <div className="flex items-center gap-3 p-4 bg-slate-50 rounded-xl opacity-50 cursor-not-allowed">
-                 <div className="bg-white p-2 rounded-lg shadow-sm"><Users size={20} /></div>
-                 <span className="font-bold text-slate-700">యూజర్ మేనేజ్‌మెంట్</span>
-               </div>
              </div>
            </div>
            

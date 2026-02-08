@@ -39,31 +39,43 @@ import AdminEditPost from './pages/admin/EditPost';
 import AdminSettings from './pages/admin/Settings';
 import AdminLogin from './pages/admin/Login';
 
-// Fix: Moved ProtectedRoute outside the App component to resolve TypeScript error 
-// "Property 'children' is missing in type '{}' but required in type '{ children: React.ReactNode; }'".
-// Components defined inside other components can sometimes lead to inference issues and performance penalties.
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+// Protected Route for Admin
+const ProtectedRoute = ({ children }: { children?: React.ReactNode }) => {
   const { user } = useApp();
   if (!user) return <Navigate to="/admin/login" />;
   return <>{children}</>;
 };
 
 const App: React.FC = () => {
+  // Load initial data from LocalStorage if available
   const [posts, setPosts] = useState<NewsPost[]>(() => {
-    const saved = localStorage.getItem('gamanika_posts');
-    return saved ? JSON.parse(saved) : INITIAL_NEWS_POSTS;
+    try {
+      const saved = localStorage.getItem('gamanika_posts');
+      return saved ? JSON.parse(saved) : INITIAL_NEWS_POSTS;
+    } catch (e) {
+      return INITIAL_NEWS_POSTS;
+    }
   });
 
   const [settings, setSettings] = useState<SiteSettings>(() => {
-    const saved = localStorage.getItem('gamanika_settings');
-    return saved ? JSON.parse(saved) : INITIAL_SITE_SETTINGS;
+    try {
+      const saved = localStorage.getItem('gamanika_settings');
+      return saved ? JSON.parse(saved) : INITIAL_SITE_SETTINGS;
+    } catch (e) {
+      return INITIAL_SITE_SETTINGS;
+    }
   });
 
   const [user, setUser] = useState<User | null>(() => {
-    const saved = localStorage.getItem('gamanika_user');
-    return saved ? JSON.parse(saved) : null;
+    try {
+      const saved = localStorage.getItem('gamanika_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch (e) {
+      return null;
+    }
   });
 
+  // Sync state with LocalStorage for persistence
   useEffect(() => {
     localStorage.setItem('gamanika_posts', JSON.stringify(posts));
   }, [posts]);
@@ -83,7 +95,7 @@ const App: React.FC = () => {
   return (
     <AppContext.Provider value={{ posts, settings, user, setPosts, setSettings, setUser }}>
       <Router>
-        <div className="flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-screen selection:bg-rose-100 selection:text-rose-700">
           <Header />
           <NewsTicker />
           <main className="flex-grow container mx-auto px-4 py-6">
@@ -105,6 +117,9 @@ const App: React.FC = () => {
               <Route path="/admin/posts/new" element={<ProtectedRoute><AdminEditPost /></ProtectedRoute>} />
               <Route path="/admin/posts/edit/:id" element={<ProtectedRoute><AdminEditPost /></ProtectedRoute>} />
               <Route path="/admin/settings" element={<ProtectedRoute><AdminSettings /></ProtectedRoute>} />
+              
+              {/* Catch all redirect to home */}
+              <Route path="*" element={<Navigate to="/" />} />
             </Routes>
           </main>
           <Footer />
